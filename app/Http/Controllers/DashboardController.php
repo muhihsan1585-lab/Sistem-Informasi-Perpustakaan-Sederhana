@@ -36,9 +36,45 @@ class DashboardController extends Controller
         );
 
         if (Auth::user()->role === 'admin') {
-            return view('admin.dashboard', $data);
+            return view('admin.dashboard', $data)
+                ->with('libraryOverview', $this->libraryOverview());
         }
 
-        return view('petugas.dashboard', $data);
+        return view('petugas.dashboard', $data)
+            ->with('libraryOverview', $this->libraryOverview());
+    }
+
+    private function libraryOverview(): array
+    {
+        $titles = DB::table('books')->count();
+
+        $stock = DB::table('books')->sum('stock');
+
+        $members = DB::table('members')->count();
+
+        $borrowed = DB::table('borrowing_details')
+            ->join(
+                'borrowings',
+                'borrowing_details.borrowing_id',
+                '=',
+                'borrowings.id'
+            )
+            ->where('borrowings.status', 'borrowed')
+            ->count();
+
+        $total = $stock + $borrowed;
+
+        $percentage = $total > 0
+            ? round(($stock / $total) * 100)
+            : 0;
+
+        return [
+            'titles' => $titles,
+            'stock' => $stock,
+            'members' => $members,
+            'borrowed' => $borrowed,
+            'total' => $total,
+            'percentage' => $percentage,
+        ];
     }
 }
