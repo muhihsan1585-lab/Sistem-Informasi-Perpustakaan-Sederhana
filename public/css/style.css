@@ -628,3 +628,89 @@ BORROWING MANAGEMENT
         grid-template-columns: 1fr;
     }
 }
+
+/* ===============================
+   BOOK SEARCH
+================================ */
+
+.book-search-panel {
+    margin: 20px 0;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.book-search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.book-search-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 200px;
+    background: #ffffff;
+    border: 1px solid #dce0e6;
+    border-radius: 8px;
+    padding: 0 13px;
+}
+
+.book-search-input:focus-within {
+    border-color: #572797;
+    box-shadow: 0 0 0 3px rgba(87, 39, 151, .08);
+}
+
+.book-search-input svg {
+    width: 19px;
+    height: 19px;
+    color: #98a2b3;
+    flex-shrink: 0;
+}
+
+.book-search-input input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 12px 0;
+    background: transparent;
+    font-size: 13px;
+}
+
+.book-search-button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #572797;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.book-search-button:hover {
+    background: #452078;
+}
+
+.book-reset-button {
+    padding: 11px 18px;
+    border: 1px solid #dce0e6;
+    border-radius: 8px;
+    color: #667085;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.book-reset-button:hover {
+    background: #f5f5f9;
+}
+
+.book-search-result {
+    font-size: 13px;
+    color: #667085;
+    margin: 14px 0 0;
+}
