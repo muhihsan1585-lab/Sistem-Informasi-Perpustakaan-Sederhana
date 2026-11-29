@@ -48,7 +48,12 @@
                 </tr>
             </thead>
 
+            @include('includes.search-form', [
+            'placeholder' => 'Cari kode, nama, atau email anggota...'
+            ])
+
             <tbody>
+
                 @forelse($members as $member)
                 <tr>
                     <td>
