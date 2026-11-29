@@ -11,6 +11,9 @@
     <a href="{{ route('users.create') }}" class="btn-primary">Tambah User</a>
 </div>
 
+@include('includes.search-form', [
+'placeholder' => 'Cari nama, email, atau role pengguna...'
+])
 @if(session('success'))
 <div class="alert-success">{{ session('success') }}</div>
 @endif
