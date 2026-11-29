@@ -8,21 +8,32 @@ use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
-
     public function index()
     {
+        $search = request()->string('search')->trim()->toString();
+
         $books = Book::with('category')
             ->withCount([
                 'borrowings as borrowed_count' => function ($query) {
                     $query->where('borrowings.status', 'borrowed');
                 }
             ])
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', '%' . $search . '%')
+                        ->orWhere('author', 'like', '%' . $search . '%')
+                        ->orWhere('publisher', 'like', '%' . $search . '%')
+                        ->orWhereHas('category', function ($category) use ($search) {
+                            $category->where('name', 'like', '%' . $search . '%');
+                        });
+                });
+            })
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('books.index', compact('books'));
+        return view('books.index', compact('books', 'search'));
     }
-
 
     public function create()
     {
