@@ -61,6 +61,11 @@
                 </tr>
             </thead>
 
+            @include('includes.search-form', [
+            'placeholder' => 'Cari anggota, petugas, atau judul buku...',
+            'showStatus' => true
+            ])
+
             <tbody>
                 @forelse($borrowings as $borrowing)
                 <tr>
@@ -98,12 +103,12 @@
                     <td>
                         @if($borrowing->status === 'borrowed')
                         <span class="borrowing-status borrowed">
-                            ● Sedang Dipinjam
+                            ● BORROWED
                         </span>
 
                         @elseif($borrowing->status === 'returned')
                         <span class="borrowing-status returned">
-                            ✓ Dikembalikan
+                            ✓ RETURNED
                         </span>
 
                         @else

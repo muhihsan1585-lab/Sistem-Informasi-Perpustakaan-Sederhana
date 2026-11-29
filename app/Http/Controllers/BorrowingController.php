@@ -13,14 +13,51 @@ use Illuminate\Support\Facades\Auth;
 class BorrowingController extends Controller
 {
     // Menampilkan seluruh transaksi
+
     public function index()
     {
-        $borrowings = Borrowing::with(['user', 'member', 'books'])
+        $search = request()->string('search')->trim()->toString();
+
+        $status = request('status');
+
+        $borrowings = Borrowing::with([
+            'member',
+            'user',
+            'books'
+        ])
+            ->when($search !== '', function ($query) use ($search) {
+
+                $query->where(function ($q) use ($search) {
+
+                    $q->whereHas('member', function ($member) use ($search) {
+                        $member->where('name', 'like', '%' . $search . '%')
+                            ->orWhere('code', 'like', '%' . $search . '%');
+                    })
+
+                        ->orWhereHas('user', function ($user) use ($search) {
+                            $user->where('name', 'like', '%' . $search . '%');
+                        })
+
+                        ->orWhereHas('books', function ($book) use ($search) {
+                            $book->where('title', 'like', '%' . $search . '%');
+                        });
+                });
+            })
+
+            ->when(
+                in_array($status, ['borrowed', 'returned'], true),
+                function ($query) use ($status) {
+                    $query->where('status', $status);
+                }
+            )
+
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return view('borrowings.index', compact('borrowings'));
     }
+
 
     // Menampilkan form peminjaman
     public function create()
