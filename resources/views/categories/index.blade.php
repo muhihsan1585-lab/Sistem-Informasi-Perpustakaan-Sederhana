@@ -3,6 +3,8 @@
 @section('title', 'Data Kategori')
 
 @section('content')
+
+
 <div class="page-header">
     <div>
         <h2 class="page-title">Data Kategori</h2>
@@ -13,7 +15,12 @@
         Tambah Kategori
     </a>
     @endif
+
 </div>
+
+@include('includes.search-form', [
+'placeholder' => 'Cari nama kategori...'
+])
 
 @if(session('success'))
 <div class="alert-success">{{ session('success') }}</div>

@@ -8,11 +8,25 @@ use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
+
     public function index()
     {
-        $categories = Category::latest()->paginate(10);
+        $search = request()->string('search')->trim()->toString();
+
+        $categories = Category::query()
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', '%' . $search . '%')
+                        ->orWhere('description', 'like', '%' . $search . '%');
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
         return view('categories.index', compact('categories'));
     }
+
 
     public function create()
     {

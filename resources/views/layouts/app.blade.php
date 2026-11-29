@@ -18,6 +18,53 @@
             @yield('content')
         </main>
     </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const toggle = document.getElementById('sidebarToggle');
+            const sidebar = document.getElementById('mainSidebar');
+
+            if (!toggle || !sidebar) return;
+
+            const container = sidebar.closest('.main-container');
+
+            if (!container) return;
+
+            function setSidebar(closed) {
+
+                container.classList.toggle('sidebar-closed', closed);
+
+                toggle.setAttribute(
+                    'aria-expanded',
+                    String(!closed)
+                );
+
+                localStorage.setItem(
+                    'sidebarClosed',
+                    String(closed)
+                );
+            }
+
+            // Mengambil kondisi sidebar sebelumnya
+            const isClosed =
+                localStorage.getItem('sidebarClosed') === 'true';
+
+            setSidebar(isClosed);
+
+            // Membuka atau menutup sidebar
+            toggle.addEventListener('click', function() {
+
+                const closed =
+                    container.classList.contains('sidebar-closed');
+
+                setSidebar(!closed);
+            });
+
+        });
+    </script>
+
 </body>
 
 </html>
