@@ -17,6 +17,54 @@
     </a>
 </div>
 
+<div class="book-search-panel">
+
+    <form action="{{ route('books.index') }}"
+        method="GET" class="book-search-form">
+
+        <div class="book-search-input">
+
+            <svg viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8">
+
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m16 16 5 5"/>
+
+            </svg>
+
+            <input
+                type="search"
+                name="search"
+                aria-label="Cari buku"
+                value="{{ request('search') }}"
+                placeholder="Cari judul, penulis, atau kategori..."
+            >
+
+        </div>
+
+        <button type="submit" class="book-search-button">
+            Cari
+        </button>
+
+        @if (filled(request('search')))
+            <a href="{{ route('books.index') }}"
+                class="book-reset-button">
+                Reset
+            </a>
+        @endif
+
+    </form>
+
+    @if (filled(request('search')))
+        <p class="book-search-result">
+            Hasil pencarian untuk:
+            <strong>{{ request('search') }}</strong>
+        </p>
+    @endif
+
+</div>
+
 @if(session('success'))
 <div class="alert-success">
     {{ session('success') }}
@@ -113,7 +161,9 @@
                 @empty
                 <tr>
                     <td colspan="7" class="empty-data">
-                        Belum ada data buku.
+                        {{ filled(request('search'))
+                            ? 'Buku yang kamu cari tidak ditemukan.'
+                            : 'Belum ada data buku.' }}
                     </td>
                 </tr>
                 @endforelse
